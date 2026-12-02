@@ -175,6 +175,7 @@ type Kerberos struct {
 	Krb5Conf string `mapstructure:"Krb5Conf"`
 	Keytab   string `mapstructure:"Keytab"`
 	Realm    string `mapstructure:"Realm"`
+	CacheDir string `mapstructure:"CacheDir"`
 }
 
 // GinOptions controls go-gin specific options
