@@ -487,67 +487,78 @@ type Authz struct {
 	TokenExpires int64  `mapstructure:"TokenExpires"` // token expiration in seconds
 }
 
+// VoiceTemplateService
+type VoiceTemplateService struct {
+	TemplatesDir    string `mapstructure:"TemplatesDir"`
+	RecordsDir      string `mapstructure:"RecordsDir"`
+	ResponseTimeout int    `mapstructure:"ResponseTimeout"`
+	AuthMode        bool   `mapstructure:"AuthMode"`
+	WebServer
+}
+
 // Services represents services structure
 type Services struct {
-	FrontendURL           string `mapstructure:"FrontendUrl"`
-	DiscoveryURL          string `mapstructure:"DiscoveryUrl"`
-	MetaDataURL           string `mapstructure:"MetaDataUrl"`
-	MLHubURL              string `mapstructure:"MLHubUrl"`
-	DataHubURL            string `mapstructure:"DataHubUrl"`
-	NexusViewerURL        string `mapstructure:"NexusViewerUrl"`
-	DataManagementURL     string `mapstructure:"DataManagementUrl"`
-	DataBookkeepingURL    string `mapstructure:"DataBookkeepingUrl"`
-	AuthzURL              string `mapstructure:"AuthzUrl"`
-	SpecScansURL          string `mapstructure:"SpecScansUrl"`
-	PublicationURL        string `mapstructure:"PublicationUrl"`
-	CHAPBookURL           string `mapstructure:"CHAPBookUrl"`
-	DOIServiceURL         string `mapstructure:"DOIServiceUrl"`
-	SyncServiceURL        string `mapstructure:"SyncServiceUrl"`
-	ProxyWriterURL        string `mapstructure:"ProxyWriterUrl"`
-	UserMetaDataURL       string `mapstructure:"UserMetaDataUrl"`
-	ELogServiceURL        string `mapstructure:"ELogServiceUrl"`
-	ClasseInfoURL         string `mapstructure:"ClasseInfoUrl"`
-	BeamPassURL           string `mapstructure:"BeamPassUrl"`
-	FabricCatalogURL      string `mapstructure:"FabricCatalogUrl"`
-	FabricDataServiceURL  string `mapstructure:"FabricDataServiceUrl"`
-	FabricIdentityURL     string `mapstructure:"FabricIdentityUrl"`
-	FabricNotificationURL string `mapstructure:"FabricNotificationUrl"`
+	FrontendURL             string `mapstructure:"FrontendUrl"`
+	DiscoveryURL            string `mapstructure:"DiscoveryUrl"`
+	MetaDataURL             string `mapstructure:"MetaDataUrl"`
+	MLHubURL                string `mapstructure:"MLHubUrl"`
+	DataHubURL              string `mapstructure:"DataHubUrl"`
+	NexusViewerURL          string `mapstructure:"NexusViewerUrl"`
+	DataManagementURL       string `mapstructure:"DataManagementUrl"`
+	DataBookkeepingURL      string `mapstructure:"DataBookkeepingUrl"`
+	AuthzURL                string `mapstructure:"AuthzUrl"`
+	SpecScansURL            string `mapstructure:"SpecScansUrl"`
+	PublicationURL          string `mapstructure:"PublicationUrl"`
+	CHAPBookURL             string `mapstructure:"CHAPBookUrl"`
+	DOIServiceURL           string `mapstructure:"DOIServiceUrl"`
+	SyncServiceURL          string `mapstructure:"SyncServiceUrl"`
+	ProxyWriterURL          string `mapstructure:"ProxyWriterUrl"`
+	UserMetaDataURL         string `mapstructure:"UserMetaDataUrl"`
+	ELogServiceURL          string `mapstructure:"ELogServiceUrl"`
+	ClasseInfoURL           string `mapstructure:"ClasseInfoUrl"`
+	BeamPassURL             string `mapstructure:"BeamPassUrl"`
+	VoiceTemplateServiceURL string `mapstructure:"VoiceTemplateServiceUrl"`
+	FabricCatalogURL        string `mapstructure:"FabricCatalogUrl"`
+	FabricDataServiceURL    string `mapstructure:"FabricDataServiceUrl"`
+	FabricIdentityURL       string `mapstructure:"FabricIdentityUrl"`
+	FabricNotificationURL   string `mapstructure:"FabricNotificationUrl"`
 }
 
 // SrvConfig represents configuration structure
 type SrvConfig struct {
-	AIChat          `mapstructure:"AIChat"`
-	AccessRules     `mapstructure:"AccessRules"`
-	S3              `mapstructure:"S3"`
-	QL              `mapstructure:"QL"`
-	DID             `mapstructure:"DID"`
-	LDAP            `mapstructure:"LDAP"`
-	AuthProxyServer `mapstructure:"AuthProxyServer"`
-	Frontend        `mapstructure:"Frontend"`
-	Discovery       `mapstructure:"Discovery"`
-	MetaData        `mapstructure:"MetaData"`
-	MLHub           `mapstructure:"MLHub"`
-	DataHub         `mapstructure:"DataHub"`
-	DataManagement  `mapstructure:"DataManagement"`
-	DataBookkeeping `mapstructure:"DataBookkeeping"`
-	Authz           `mapstructure:"Authz"`
-	Kerberos        `mapstructure:"Kerberos"`
-	Services        `mapstructure:"Services"`
-	Encryption      `mapstructure:"Encryption"`
-	CHESSMetaData   `mapstructure:"CHESSMetaData"`
-	ProxyWriter     `mapstructure:"ProxyWriter"`
-	UserMetaData    `mapstructure:"UserMetaData"`
-	ELogData        `mapstructure:"ELogData"`
-	CalibrationData `mapstructure:"CalibrationData"`
-	ClasseInfoData  `mapstructure:"ClasseInfoService"`
-	OreCastMetaData `mapstructure:"OreCastMetaData"`
-	SpecScans       `mapstructure:"SpecScansService"`
-	Publication     `mapstructure:"PublicationService"`
-	Globus          `mapstructure:"Globus"`
-	DOI             `mapstructure:"DOI"`
-	Sync            `mapstructure:"Sync"`
-	Embed           `mapstructure:"Embed"`
-	OpenTelemetry   `mapstructure:"OpenTelemetry"`
+	AIChat               `mapstructure:"AIChat"`
+	AccessRules          `mapstructure:"AccessRules"`
+	S3                   `mapstructure:"S3"`
+	QL                   `mapstructure:"QL"`
+	DID                  `mapstructure:"DID"`
+	LDAP                 `mapstructure:"LDAP"`
+	AuthProxyServer      `mapstructure:"AuthProxyServer"`
+	Frontend             `mapstructure:"Frontend"`
+	Discovery            `mapstructure:"Discovery"`
+	MetaData             `mapstructure:"MetaData"`
+	MLHub                `mapstructure:"MLHub"`
+	DataHub              `mapstructure:"DataHub"`
+	DataManagement       `mapstructure:"DataManagement"`
+	DataBookkeeping      `mapstructure:"DataBookkeeping"`
+	Authz                `mapstructure:"Authz"`
+	Kerberos             `mapstructure:"Kerberos"`
+	Services             `mapstructure:"Services"`
+	Encryption           `mapstructure:"Encryption"`
+	CHESSMetaData        `mapstructure:"CHESSMetaData"`
+	ProxyWriter          `mapstructure:"ProxyWriter"`
+	UserMetaData         `mapstructure:"UserMetaData"`
+	ELogData             `mapstructure:"ELogData"`
+	CalibrationData      `mapstructure:"CalibrationData"`
+	ClasseInfoData       `mapstructure:"ClasseInfoService"`
+	OreCastMetaData      `mapstructure:"OreCastMetaData"`
+	SpecScans            `mapstructure:"SpecScansService"`
+	Publication          `mapstructure:"PublicationService"`
+	Globus               `mapstructure:"Globus"`
+	VoiceTemplateService `mapstructure:"VoiceTemplateService"`
+	DOI                  `mapstructure:"DOI"`
+	Sync                 `mapstructure:"Sync"`
+	Embed                `mapstructure:"Embed"`
+	OpenTelemetry        `mapstructure:"OpenTelemetry"`
 
 	TrustedUsers     []TrustedUser           `mapstructure:"TrustedUsers"`
 	BeamlineSections []BeamlineSection       `mapstructure:"BeamlineSections"`
