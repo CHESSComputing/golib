@@ -274,6 +274,20 @@ func ListFiles(dir string) []string {
 	return out
 }
 
+// ListPatternFiles return list of found files for given directory and extention, e.g.
+// ListoPatternFiles("/path", ".json")
+func ListPatternFiles(dir, ext string) []string {
+	entries, _ := os.ReadDir(dir)
+	var names []string
+	for _, e := range entries {
+		if !e.IsDir() && strings.HasSuffix(e.Name(), ext) {
+			names = append(names, strings.TrimSuffix(e.Name(), ext))
+		}
+	}
+	sort.Strings(names)
+	return names
+}
+
 // Insert inserts value into array at zero position
 func Insert(arr []any, val any) []any {
 	arr = append(arr, val)
