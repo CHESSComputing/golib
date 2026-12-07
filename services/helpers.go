@@ -87,7 +87,7 @@ func (h *HttpRequest) GetUserToken(user string) {
 		}
 		resp, err := h.Get(rurl)
 		if err != nil {
-			log.Println("ERROR", err)
+			log.Printf("ERROR: rurl=%s, error=%v\n", rurl, err)
 			return
 		}
 		defer resp.Body.Close()
