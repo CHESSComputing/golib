@@ -241,6 +241,7 @@ type AuthProxyServer struct {
 	FoxdenUser       `mapstructure:"FoxdenUser"`
 	WebServer        `mapstructure:"WebServer"`
 	MainPageTemplate string `mapstructure:"MainPageTemplate"`
+	SessionTTL       int64  `mapstructure:"SessionTTL"`
 
 	// OAuth records
 	OAuth []OAuthRecord `mapstructure:"OAuth"` // oauth configurations
