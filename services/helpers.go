@@ -3,6 +3,7 @@ package services
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -36,6 +37,16 @@ type HttpRequest struct {
 // NewHttpRequest initilizes and returns new HttpRequest object
 func NewHttpRequest(scope string, verbose int) *HttpRequest {
 	return &HttpRequest{Scope: scope, Verbose: verbose}
+}
+
+// IssueUserToken returns a signed token whose claims carry the user name.
+func IssueUserToken(user, scope string, ttl time.Duration, verbose int) (string, error) {
+	req := NewHttpRequest(scope, verbose)
+	req.GetUserToken(user)
+	if req.Token == "" {
+		return "", errors.New("empty token returned")
+	}
+	return req.Token, nil
 }
 
 // Response returns service status record
