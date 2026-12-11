@@ -256,10 +256,25 @@ type AuthProxyServer struct {
 	UserCookieExpires int64 `mapstructure:"UserCookieExpires"` // expiration of user cookie
 
 	// other options
-	TestMode        bool   `mapstructure:"TestMode"`    // test mode
-	CheckBtrs       bool   `mapstructure:"CheckBtrs"`   // enable check for CHESS btrs
-	CheckAdmins     bool   `mapstructure:"CheckAdmins"` // enable check for FOXDEN admins
 	DefaultEndPoint string `mapstructure:"DefaultEndPoint"`
+	TestMode        bool   `mapstructure:"TestMode"`        // test mode
+	CheckBtrs       bool   `mapstructure:"CheckBtrs"`       // enable check for CHESS btrs
+	CheckAdmins     bool   `mapstructure:"CheckAdmins"`     // enable check for FOXDEN admins
+	RequirePostCsrf bool   `mapstructure:"RequirePostCsrf"` // require backed to use custom CSRT header
+	/*
+		// If APS enabled RequirePostCsrf then backend server must provider X-Requested-With header, e.g.
+		// Example wrapper for POST actions in python application
+		async function postWithCsrf(url, formData) {
+			const resp = await fetch(url, {
+				method: "POST",
+				headers: {
+					"X-Requested-With": "XMLHttpRequest"
+				},
+				body: formData
+			});
+			return resp;
+		}
+	*/
 }
 
 // Frontend stores frontend configuration parameters
