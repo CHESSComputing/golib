@@ -74,9 +74,10 @@ type FoxdenUser struct {
 
 // TrustedUser represents single trusted user information
 type TrustedUser struct {
-	User string `mapstructure:"user"`
-	IP   string `mapstructure:"ip"`
-	MAC  string `mapstructure:"mac"`
+	User  string `mapstructure:"user"`
+	IP    string `mapstructure:"ip"`
+	MAC   string `mapstructure:"mac"`
+	Scope string `mapstructure:scope`
 }
 
 // Globug represents globus information
