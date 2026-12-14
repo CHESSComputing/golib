@@ -11,9 +11,10 @@ import (
 
 // TrustedClient represents trusted client
 type TrustedClient struct {
-	IPs  []string           `json:"ip_addresses"`
-	User string             `json:"user"`
-	MACs []MacAddressRecord `json:"mac_addresses"`
+	IPs   []string           `json:"ip_addresses"`
+	User  string             `json:"user"`
+	Scope string             `json:"scope"`
+	MACs  []MacAddressRecord `json:"mac_addresses"`
 }
 
 // NewTrustedClient provides pointer to trusted client initialized with appropriate fields
