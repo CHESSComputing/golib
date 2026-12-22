@@ -283,6 +283,7 @@ type AuthProxyServer struct {
 type Frontend struct {
 	FoxdenUser `mapstructure:"FoxdenUser"`
 	WebServer  `mapstructure:"WebServer"`
+	SessionTTL int64 `mapstructure:"SessionTTL"`
 
 	// Aggregate results from all FOXDEN services
 	AggregateResults bool `mapstructure:"AggregateResults`
